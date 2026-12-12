@@ -74,7 +74,40 @@ o	Cathode (–) of LED: Connect to GND on the Arduino.
 2.	Save the Circuit: Click “Save” at the top of the screen to store your design and code for future use.
 
 ## PROGRAM
+
+
+int pirSensor = 2;
+int led = 13;
+
+void setup()
+{
+    pinMode(pirSensor, INPUT);
+    pinMode(led, OUTPUT);
+    Serial.begin(9600);
+}
+
+void loop()
+{
+    int motion = digitalRead(pirSensor);
+
+    if (motion == HIGH)
+    {
+        digitalWrite(led, HIGH);
+        Serial.println("Motion Detected!");
+    }
+    else
+    {
+        digitalWrite(led, LOW);
+        Serial.println("No Motion Detected");
+    }
+
+    delay(500);
+}
+
 ## OUTPUT 
+Condition	LED status
+No motion detected	OFF
+Motion detected	ON
 
 
 ## Result:
